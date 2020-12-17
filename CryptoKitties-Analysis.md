@@ -1,0 +1,76 @@
+# KittyBase
+- event Birth
+- event Transfer
+- struct Kitty
+	- genes
+	- birthTime
+	- cooldownEndBlock
+	- matronId
+	- sireId
+	- siringWithId
+	- cooldownIndex
+	- generation
+- []cooldowns
+- []Kitty kitties
+- kittyIndexToOwner
+- ownershipTokenCount
+- kittyIndexToApproved
+- sireAllowedToAddress
+- _transfer()
+	- transfert a kitty
+	- emit Transfer
+- _createKitty()
+	- births a kitty
+	- emit Birth
+
+# KittyOwnership
+- _owns() : bool is address owner
+- _approvedFor(): bool
+- _approve(): set approved
+- transfer(): external transfer from owner
+- approve()
+	- emit Approval
+- transferFrom(): externel transfer from buyer
+- totalSupply(): getter kitties.length
+- ownerOf(): getter kitty owner addr
+- tokensOfOwner(): loop through kitties
+
+# KittyBreeding
+- event Pregnant
+- pregnantKitties: num of pregnant
+- _isReadyToBreed(): bool is cooldown over && has NO sire
+- _isSiringPermitted(): bool owner of both, or matronOwner is in sireAllowed...
+- triggerCooldown(): setter for cooldown
+- approveSiring(): setter for sireAllowed, only from owner
+- _isReadyToGiveBirth(matron): bool, cooldown over && has a sire
+- isReadyToBreed(): external call to _isReadyToBreed()
+- isPregnant(): check if kitty has sire
+- _isValidMatingPair(): bool
+	- matron and sire different
+	- can't breed with parents
+	- can't breed with full or half siblings
+- _canBreedWithViaAuction(): external call for _isValidMatingPair()
+- canBreedWith(): bool
+	- _isValidMatingPair() && _isSiringPermitted()
+- _breedWith()
+	- set matron.siringWith
+	- triggerCooldowns
+	- delete sireAllowed on both
+	- pregnantKitties++
+	- emit Pregnant
+- breedWithAuto(): external
+	- caller must own the matron
+	- require _isSiringPermitter()
+	- requite _isReadyToBreed()
+		- for both
+	- require _isValidMatingPair()
+	- call _breedWith()
+- giveBirth(matronId): external
+	- require matron.birthTime != 0
+	- require _isReadyToGiveBirth
+	- parentGen = max(sire.gen, matron.gen)
+	- childGenes = mixGenes()
+	- call _createKitty()
+	- delete matron.siringWith
+	- pregnantKitties--
+	- return kittenId
