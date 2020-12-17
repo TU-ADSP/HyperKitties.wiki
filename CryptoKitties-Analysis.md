@@ -1,4 +1,4 @@
-# KittyBase
+# KittyBase [implented in first sprint]
 - event Birth
 - event Transfer
 - struct Kitty
