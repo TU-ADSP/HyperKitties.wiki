@@ -23,7 +23,7 @@
 	- births a kitty
 	- emit Birth
 
-# KittyOwnership
+# KittyOwnership [hb237]
 - _owns() : bool is address owner
 - _approvedFor(): bool
 - _approve(): set approved
@@ -37,35 +37,35 @@
 
 # KittyBreeding
 - event Pregnant
-- pregnantKitties: num of pregnant
-- _isReadyToBreed(): bool is cooldown over && has NO sire
-- _isSiringPermitted(): bool owner of both, or matronOwner is in sireAllowed...
-- triggerCooldown(): setter for cooldown
-- approveSiring(): setter for sireAllowed, only from owner
-- _isReadyToGiveBirth(matron): bool, cooldown over && has a sire
-- isReadyToBreed(): external call to _isReadyToBreed()
-- isPregnant(): check if kitty has sire
-- _isValidMatingPair(): bool
+- pregnantKitties: num of pregnant [Rohrschacht]
+- _isReadyToBreed(): bool is cooldown over && has NO sire [Rohrschacht]
+- _isSiringPermitted(): bool owner of both, or matronOwner is in sireAllowed... [Rohrschacht]
+- triggerCooldown(): setter for cooldown [Rohrschacht]
+- approveSiring(): setter for sireAllowed, only from owner [Rohrschacht]
+- _isReadyToGiveBirth(matron): bool, cooldown over && has a sire [Rohrschacht]
+- isReadyToBreed(): external call to _isReadyToBreed() [Rohrschacht]
+- isPregnant(): check if kitty has sire [Rohrschacht]
+- _isValidMatingPair(): bool [PaulsBecks]
 	- matron and sire different
 	- can't breed with parents
 	- can't breed with full or half siblings
-- _canBreedWithViaAuction(): external call for _isValidMatingPair()
-- canBreedWith(): bool
+- _canBreedWithViaAuction(): external call for _isValidMatingPair() [PaulsBecks]
+- canBreedWith(): bool [PaulsBecks]
 	- _isValidMatingPair() && _isSiringPermitted()
-- _breedWith()
+- _breedWith() [PaulsBecks]
 	- set matron.siringWith
 	- triggerCooldowns
 	- delete sireAllowed on both
 	- pregnantKitties++
 	- emit Pregnant
-- breedWithAuto(): external
+- breedWithAuto(): external [PaulsBecks]
 	- caller must own the matron
 	- require _isSiringPermitter()
 	- requite _isReadyToBreed()
 		- for both
 	- require _isValidMatingPair()
 	- call _breedWith()
-- giveBirth(matronId): external
+- giveBirth(matronId): external [PaulsBecks]
 	- require matron.birthTime != 0
 	- require _isReadyToGiveBirth
 	- parentGen = max(sire.gen, matron.gen)
